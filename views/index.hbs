@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{title}}</title>
+    <style>
+      :root {
+        --bg-top: #f7fff6;
+        --bg-bottom: #d7f3e3;
+        --card: #ffffff;
+        --text: #163029;
+        --muted: #4f6a61;
+        --accent: #1f9d6a;
+        --accent-dark: #157451;
+        --border: #b6decf;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Avenir Next", "Segoe UI", sans-serif;
+        color: var(--text);
+        background: linear-gradient(160deg, var(--bg-top), var(--bg-bottom));
+        min-height: 100vh;
+      }
+
+      .page {
+        width: min(980px, 92vw);
+        margin: 0 auto;
+        padding: 48px 0 64px;
+      }
+
+      .hero {
+        padding: 28px;
+        border: 1px solid var(--border);
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(4px);
+        box-shadow: 0 10px 30px rgba(16, 69, 52, 0.08);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(1.9rem, 4vw, 3rem);
+      }
+
+      .subtitle {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 1.03rem;
+      }
+
+      .badge {
+        display: inline-block;
+        margin-top: 14px;
+        padding: 8px 12px;
+        background: var(--accent);
+        color: #fff;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .grid {
+        margin-top: 28px;
+        display: grid;
+        gap: 14px;
+      }
+
+      .entry {
+        border: 1px solid var(--border);
+        background: var(--card);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 7px 20px rgba(16, 69, 52, 0.06);
+      }
+
+      .name {
+        margin: 0;
+        color: var(--accent-dark);
+        font-size: 1.08rem;
+      }
+
+      .message {
+        margin: 9px 0 0;
+        font-size: 1.02rem;
+      }
+
+      .file {
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      .error {
+        margin-top: 20px;
+        border: 1px solid #df8383;
+        background: #fff0f0;
+        color: #8f2222;
+        border-radius: 12px;
+        padding: 12px;
+      }
+
+      .empty {
+        margin-top: 22px;
+        padding: 24px;
+        border: 1px dashed var(--border);
+        border-radius: 12px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.65);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero">
+        <h1>{{title}}</h1>
+        <p class="subtitle">All JSON entries found in the entries folder are listed here.</p>
+        <span class="badge">{{count}} loaded</span>
+      </section>
+
+      {{#if fatalError}}
+        <div class="error">{{fatalError}}</div>
+      {{/if}}
+
+      {{#if entries.length}}
+        <section class="grid">
+          {{#each entries}}
+            <article class="entry">
+              <h2 class="name">{{name}}</h2>
+              <p class="message">{{message}}</p>
+              <div class="file">Source: {{file}}</div>
+            </article>
+          {{/each}}
+        </section>
+      {{else}}
+        <div class="empty">No JSON entries found yet. Add files into the entries folder.</div>
+      {{/if}}
+    </main>
+  </body>
+</html>
