@@ -2,9 +2,9 @@
   "name": "node_versiondemo",
   "version": "1.0.0",
   "description": "Express + Handlebars demo that renders JSON entries",
-  "main": "app.js",
+  "main": "index.js",
   "scripts": {
-    "start": "node app.js"
+    "start": "node index.js"
   },
   "dependencies": {
     "express": "^4.21.0",
